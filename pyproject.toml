@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "revolt-stt"
-version = "0.0.1"
+version = "0.0.2"
 description = "Offline speech-to-text CLI tool for transcribing audio and video recordings."
 readme = "README.md"
 requires-python = ">=3.10"
