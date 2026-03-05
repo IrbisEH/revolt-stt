@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "revolt-stt"
+version = "0.0.1"
+description = "Offline speech-to-text CLI tool for transcribing audio and video recordings."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Evgeniy Khristenko", email = "hristenkoevgeniy@gmail.com" }
+]
+
+dependencies = [
+  # STT
+  "faster-whisper>=1.0.0",
+  # Media / ffmpeg invocation helper (ffmpeg binary must be installed in OS)
+  "ffmpeg-python>=0.2.0",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8",
+]
+
+[project.scripts]
+revolt-stt = "revolt_stt.app.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
